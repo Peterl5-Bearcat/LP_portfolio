@@ -299,69 +299,1047 @@ a, button, input {
 /* --- PAGES SECTIONS --- */
 /* #region --- projects --- */
 
+/* #region --- PAGE BACKGROUND --- */
 #projects-page { background-color: #ffffff; }
+/* #endregion */
 
+
+/* #region --- HEADER --- */
 .projects-header {
-  display: flex;
-  align-items: flex-start;
-  width: 90%;
-  max-width: 1900px;
-  margin: 0 auto;
-  padding: clamp(2rem, 30vh, 15rem) clamp(1rem, 1vw, 5rem) 4rem;
+    display: flex;
+    align-items: flex-start;
+    width: 90%;
+    max-width: 1900px;
+    margin: 0 auto;
+    padding: clamp(2rem, 30vh, 15rem) clamp(1rem, 1vw, 5rem) 2rem;
 }
 
-.projects-header h1 {
+.projects-header-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.header-personal {
     font-size: clamp(2rem, 8vw, 10rem);
     font-weight: 500;
     letter-spacing: 0px;
     color: #111;
+    line-height: 1;
 }
 
+.header-projects {
+    font-size: clamp(0.85rem, 3.3vw, 3.4rem); /* ~1/3 the size of .header-personal */
+    font-weight: 500;
+    letter-spacing: 0px;
+    color: #111;
+    line-height: 1.3;
+}
+
+/* Divider between personal and work and school sections */
+.section-divider {
+    width: 90%;
+    max-width: 1500px;
+    margin: 4rem auto;
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* Work header — reduce top padding since it's mid-page */
+.work-header {
+    padding-top: clamp(1rem, 4vw, 3rem);
+}
+
+/* Work header — reduce top padding since it's mid-page */
+.school-header {
+    padding-top: clamp(1rem, 4vw, 3rem);
+}
+/* #endregion */
+
+
+/* #region --- PROJECTS CONTAINER --- */
 .projects-container {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  width: 80%;
-  max-width: 1900px;
-  margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 90%;
+    max-width: 1900px;
+    margin: clamp(2rem, 8vw, 6.25rem) auto 0;
+    padding-bottom: 2rem;
 }
+/* #endregion */
 
+
+/* #region --- PROJECT BOX --- */
 .project-box {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  min-height: 80vh;
-  border-radius: 1rem;
-  overflow: hidden;
-  background-color: #a65a5a;
+    display: flex;
+    flex-direction: column;       /* mobile: stack info on top, media below */
+    width: 100%;
+    border-radius: 1rem;
+    overflow: hidden;
+    background-color: #1a1a1a;
+    min-height: 420px;
 }
 
+/* Desktop: side-by-side */
+@media (min-width: 768px) {
+    .project-box {
+        flex-direction: row;
+        min-height: 55vh;
+    }
+}
+/* #endregion */
+
+
+/* #region --- PROJECT INFO PANEL --- */
 .project-info {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-  width: 30%;
-  height: 100%;
-  padding: 1rem;
-  box-sizing: border-box;
-  background-color: rgb(79, 76, 76);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    box-sizing: border-box;
+    background-color: #1a1a1a;
+
+    /* Mobile: full width strip on top */
+    width: 100%;
+    min-height: 140px;
 }
 
-.project-info h2 { font-size: 1.2rem; text-align: center; margin-bottom: .5rem; }
-.project-info p  { font-size: 1rem; }
-
-.project-image {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.project-info h2 {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    font-weight: 600;
+    color: #f0f0f0;
+    margin: 0 0 0.6rem 0;
 }
 
-.project-image img { max-width: 100%; height: auto; border-radius: 8px; }
+.project-info p {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: #aaa;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Desktop: fixed sidebar width */
+@media (min-width: 768px) {
+    .project-info {
+        width: 28%;
+        min-width: 200px;
+        max-width: 340px;
+        min-height: unset;
+        padding: 2.5rem 2rem;
+        border-right: 1px solid rgba(255,255,255,0.06);
+    }
+}
+/* #endregion */
+
+
+/* #region --- PROJECT MEDIA (image + video) --- */
+.project-media {
+    position: relative;
+    flex: 1;
+
+    /* Mobile: fixed aspect ratio so cards don't collapse */
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .project-media {
+        aspect-ratio: unset;   /* let flex height drive it on desktop */
+    }
+}
+
+/* Both image and video fill the container */
+.project-still,
+.project-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* Video sits on top, hidden by default */
+.project-video {
+    opacity: 0;
+    z-index: 2;
+}
+
+/* Image is always visible underneath */
+.project-still {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* On hover: fade video in, image stays (video covers it) */
+@media (hover: hover) {
+    .project-media:hover .project-video {
+        opacity: 1;
+    }
+}
+
+/* Touch / mobile: tap toggles (handled in projects.js) */
+.project-media.playing .project-video {
+    opacity: 1;
+}
+/* #endregion */
+
+
+/* #region --- ANIMATION BLUEPRINTS (projects-specific copies) --- */
+
+/* Reveal on scroll */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, transform;
+}
+.reveal-on-scroll.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger each card slightly */
+.project-box:nth-child(1) { transition-delay: 0s;    }
+.project-box:nth-child(2) { transition-delay: 0.08s; }
+.project-box:nth-child(3) { transition-delay: 0.16s; }
+.project-box:nth-child(4) { transition-delay: 0.24s; }
+.project-box:nth-child(5) { transition-delay: 0.32s; }
+
+/* Load animation for header */
+.fade-in-on-load {
+    animation: loadSlideUp 1.2s ease-out forwards;
+    visibility: hidden;
+}
+@keyframes loadSlideUp {
+    0%   { opacity: 0; transform: translateY(20px); visibility: visible; }
+    100% { opacity: 1; transform: translateY(0);    visibility: visible; }
+}
+/* #endregion */
+
+
+/* #region --- FOOTER / BACK TO TOP --- */
+.site-footer {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5rem;
+    padding: 3rem 1rem 2.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+}
+
+.back-to-top-btn {
+    background: transparent;
+    border: none;
+    color: #444;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+    font-family: 'Source Sans 3', sans-serif;
+}
+
+.back-to-top-btn:hover {
+    color: #000;
+    transform: translateY(-3px);
+}
+
+/* css for linking projects pages to each box*/
+.project-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+
+/* #endregion */
+/* #endregion */
+/* -------------------------------------------------------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------------------------------------------------------- */
+/* #region --- Fenders --- */
+
+
+    /* #region --- PAGE BACKGROUND --- */
+#project-detail-page {
+    background-color: #ffffff;
+}
+/* #endregion */
+
+    /* #region --- HERO --- */
+
+/* Hero takes up 67vh on mobile, 67vh on desktop */
+.detail-hero {
+    position: relative;
+    width: 100%;
+    height: clamp(50vh, 85vh, 92vh);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;          /* anchor children to bottom */
+}
+
+/* The hero image fills the container */
+.detail-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Subtle dark gradient at the bottom so the title is always readable */
+.detail-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 40%,
+        rgba(0, 0, 0, 0.55) 100%
+    );
+    z-index: 1;
+}
+
+/* Title sits bottom-left, on top of the overlay */
+.detail-hero-title {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 3vw, 3rem) clamp(1.5rem, 4vh, 3rem);
+    box-sizing: border-box;
+}
+
+.detail-hero-title h1 {
+    font-size: clamp(2rem, 6.5vw, 8rem);
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1;
+    margin: 0;
+    letter-spacing: 0px;
+}
 
 /* #endregion */
 
+    /* #region --- OVERVIEW/OBJECTIVE CONTENT --- */
+
+.detail-content {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 1vw, 5rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+/* ── Two-column row: stacks on mobile, side-by-side on desktop ── */
+.detail-two-col {
+    display: flex;
+    flex-direction: column;        /* mobile: stacked */
+    gap: clamp(2.5rem, 6vw, 4rem);
+}
+
+@media (min-width: 768px) {
+    .detail-two-col {
+        flex-direction: row;       /* desktop: side by side */
+        align-items: flex-start;
+    }
+
+    .detail-col {
+        flex: 1;                   /* equal width columns */
+    }
+}
+
+/* ── Column internals ── */
+.detail-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;           /* center-align everything */
+    text-align: justify;
+}
+
+.detail-col-heading {
+    font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+    font-weight: 500;
+    color: #111;
+    margin: 0 0 0.4rem 0;
+    text-align: center;
+}
+
+.detail-col-subheading {
+    font-size: clamp(0.7rem, 1.75vw, 1.2rem); /* ~50% of heading size */
+    color: #777;
+    font-style: italic;
+    margin: 0 0 1rem 0;
+    text-align: center;
+}
+
+
+/*actual column content (story)*/
+.detail-col p:not(.detail-col-subheading) {
+    font-size: clamp(0.95rem, 1vw, 1.1rem);
+    font-weight: 300;
+    color: #444;
+    line-height: 1.75;
+    margin: 0;
+    width: 100%;
+}
+
+/* rule to allow for bolded words */
+.detail-col p strong,
+.research-text-box p strong {
+    font-weight: 700;
+}
+
+.section-divider {
+    width: 90%;
+    max-width: 1500px;
+    margin: 4rem auto;
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+/* #endregion */
+
+    /* #region --- RESEARCH SECTION --- */
+
+.detail-research-section {
+    width: 90%;
+    max-width: 1500px;
+    margin: clamp(1.5rem, 4vw, 3rem) auto 0;
+}
+
+/* ── Three-column container ── */
+.detail-three-col {
+    display: flex;
+    flex-direction: column;         /* mobile: stack vertically */
+    gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .detail-three-col {
+        flex-direction: row;        /* tablet/desktop: side by side */
+        align-items: stretch;       /* all three match tallest child */
+    }
+
+    .detail-three-col > * {
+        flex: 1;                    /* equal width */
+    }
+}
+
+/* ── Left: gray text box ── */
+.research-box {
+    background-color: #f2f2f2;
+    border-radius: 12px;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;           /* center-align everything */
+    text-align: justify;
+    gap: 0.75rem;
+    box-sizing: border-box;
+}
+
+.research-box-heading {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 500;
+    color: #111;
+    margin: 0;
+}
+
+.research-box p {
+    font-size: clamp(0.9rem, 1vw, 1.05rem);
+    font-weight: 300;
+    color: #555;
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* ── Middle & Right: photos ── */
+.research-photo-wrap {
+    border-radius: 12px;
+    overflow: hidden;               /* clips image to rounded corners */
+    min-height: 220px;              /* fallback height on mobile */
+}
+
+.research-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;              /* fills box, crops if needed */
+    display: block;
+}
+
+/* #endregion */
+
+    /* #region --- THREE PHOTO SECTION --- */
+
+.detail-threephoto-section {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+}
+
+.threephoto-label {
+    font-size: clamp(0.95rem, 1vw, 1.1rem);
+    font-weight: 300;
+    color: #444;
+    text-align: center;
+    margin: 0;
+}
+
+.threephoto-grid {
+    width: 100%;
+    display: flex;
+    flex-direction: column;         /* mobile: stack */
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.threephoto-img {
+    width: 100%;
+    height: 220px;                  /* mobile fixed height */
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+@media (min-width: 768px) {
+    .threephoto-grid {
+        flex-direction: row;        /* desktop: side by side */
+    }
+
+    .threephoto-img {
+        flex: 1;
+        height: 320px;
+    }
+}
+
+/* #endregion */
+
+    /* #region --- THREE PHOTO SECTION --- */
+
+.detail-threephoto-section {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+}
+
+.threephoto-label {
+    font-size: clamp(0.95rem, 1vw, 1.1rem);
+    font-weight: 300;
+    color: #444;
+    text-align: center;
+    margin: 0;
+}
+
+.threephoto-grid {
+    width: 100%;
+    display: flex;
+    flex-direction: column;         /* mobile: stack */
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.threephoto-img {
+    width: 100%;
+    height: 220px;                  /* mobile fixed height */
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+@media (min-width: 768px) {
+    .threephoto-grid {
+        flex-direction: row;        /* desktop: side by side */
+    }
+
+    .threephoto-img {
+        flex: 1;
+        height: 320px;
+    }
+}
+
+/* #endregion */
+
+    /* #region --- TEXT BOX + TWO PHOTOS SECTION --- */
+
+.detail-textbox-section {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* Centered gray text box */
+.center-text-box {
+    background-color: #f2f2f2;
+    border-radius: 12px;
+    padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 3rem);
+    text-align: center;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.center-text-box-heading {
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 600;
+    color: #111;
+    margin: 0 0 0.75rem 0;
+}
+
+.center-text-box p {
+    font-size: clamp(0.95rem, 1vw, 1.1rem);
+    font-weight: 300;
+    color: #444;
+    line-height: 1.75;
+    margin: 0;
+    text-align: justify;
+}
+
+/* Two photos grid */
+.twophoto-grid {
+    display: grid;
+    grid-template-columns: 1fr;        /* mobile: stacked */
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .twophoto-grid {
+        grid-template-columns: 1fr 1fr; /* tablet/desktop: side by side */
+    }
+}
+
+.twophoto-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+/* #endregion */
+
+    /* #region --- first attempt, 3 stacked photos --- */
+
+.detail-fab-section {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    box-sizing: border-box;
+}
+
+/* Left text box — no heading, just paragraph */
+.fab-text-box {
+    background-color: #f2f2f2;
+    border-radius: 12px;
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.5rem);
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.fab-text-box p {
+    font-size: clamp(0.95rem, 1vw, 1.1rem);
+    font-weight: 300;
+    color: #444;
+    line-height: 1.75;
+    margin: 0;
+}
+
+.fab-text-box p strong {
+    font-weight: 700;
+}
+
+/* Right: photo column */
+.fab-photo-col {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    box-sizing: border-box;
+}
+
+/* Top photo — centered, narrower */
+.fab-photo-top {
+    display: flex;
+    justify-content: center;
+    width: 70%;
+}
+
+.fab-photo-top .fab-img {
+    width: 50%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+/* Bottom two photos — side by side, equal size */
+.fab-photo-bottom {
+    display: flex;
+    flex-direction: row;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    width: 85%;
+}
+
+.fab-photo-bottom .fab-img {
+    flex: 1;
+    min-width: 0;                   /* prevents flex overflow */
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    width: 85%;
+}
+
+/* ── Desktop: text box left, photos right ── */
+@media (min-width: 768px) {
+    .detail-fab-section {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .fab-text-box {
+        width: 35%;
+        flex-shrink: 0;
+        align-self: flex-start;
+    }
+
+    .fab-photo-col {
+        flex: 1;
+        min-width: 0;               /* prevents flex overflow */
+    }
+
+    .fab-photo-top .fab-img {
+        width: 55%;
+    }
+}
+
+/* #endregion */
+
+    /* #region --- second attempt, 3 stacked photos --- */
+   .detail-fab2-section {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    box-sizing: border-box;
+}
+
+/* ── Outer photo column: left stack + tall photo side by side ── */
+.fab2-photo-col {
+    display: flex;
+    flex-direction: row;
+    gap: clamp(0.5rem, 1vw, 1rem);
+    min-width: 0;
+    height: clamp(160px, 21vw, 800px);  /* THIS drives all photo sizes */
+}
+
+/* ── Left: two stacked photos ── */
+.fab2-left-stack {
+    flex: 8;                /* 8/17 of the photo col */
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 1vw, 1rem);
+    min-width: 0;
+}
+
+.fab2-img--top,
+.fab2-img--bottom {
+    flex: 1;               /* each takes half the stack height */
+    width: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    min-height: 0;
+}
+
+/* ── Right: tall square photo ── */
+.fab2-img--tall {
+    flex: 9;               /* 9/17 of the photo col */
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    min-width: 0;
+    height: 100%;
+}
+
+/* ── Text box ── */
+.fab2-text-box {
+    background-color: #f2f2f2;
+    border-radius: 12px;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    width: 100%;
+}
+
+.fab2-text-box p {
+    font-size: clamp(0.95rem, 1vw, 1.1rem);
+    font-weight: 300;
+    color: #444;
+    line-height: 1.75;
+    text-align: justify;
+    margin: 0;
+}
+
+.fab2-text-box p strong {
+    font-weight: 700;
+}
+
+/* ── Desktop: photos left (75%), text box right (25%) ── */
+@media (min-width: 768px) {
+    .detail-fab2-section {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: clamp(1rem, 2vw, 2rem);
+    }
+
+    .fab2-photo-col {
+        width: 65%;
+        flex-shrink: 0;
+    }
+
+    .fab2-text-box {
+        flex: 1;
+        aspect-ratio: 1 / 1;
+        align-self: flex-start;
+    }
+}
+
+
+
+/* #endregion */
+
+    /* #region --- third  attempt, 3 stacked photos with 4th photo --- */
+        .detail-fab3-section {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    box-sizing: border-box;
+}
+
+/* ── Left column: text box + one photo stacked ── */
+.fab3-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Text box — header + paragraph */
+.fab3-text-box {
+    background-color: #f2f2f2;
+    border-radius: 12px;
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.5rem);
+    box-sizing: border-box;
+}
+
+.fab3-text-heading {
+    font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: #111;
+    margin: 0 0 0.6rem 0;
+    text-align: center;
+}
+
+.fab3-text-box p {
+    font-size: clamp(0.95rem, 1vw, 1.1rem);
+    font-weight: 300;
+    color: #444;
+    line-height: 1.75;
+    margin: 0;
+    text-align: justify;
+}
+
+.fab3-text-box p strong {
+    font-weight: 700;
+}
+
+/* Photo below text box */
+.fab3-left-img {
+    width: 90%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    min-width: 0;
+}
+
+/* ── Right column: 3 stacked 16:9 photos ── */
+.fab3-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.fab3-right-img {
+    width: 90%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    min-width: 0;
+}
+
+/* ── Desktop: left col and right col side by side ── */
+@media (min-width: 768px) {
+    .detail-fab3-section {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .fab3-left-col {
+        width: 50%;
+        flex-shrink: 0;
+        min-width: 0;
+    }
+
+    .fab3-right-col {
+        width: 50%;
+        flex-shrink: 0;
+        min-width: 0;
+    }
+}
+    /* #endregion */
+
+    /* #region --- lessons learned --- */
+    .detail-final-section {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: clamp(2rem, 4vw, 4rem) 0;
+}
+
+.final-text-box {
+    background-color: #f2f2f2;
+    border-radius: 12px;
+    padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.final-text-heading {
+    font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: #111;
+    margin: 0 0 0.75rem 0;
+}
+
+.final-text-box p {
+    font-size: clamp(0.95rem, 1vw, 1.1rem);
+    font-weight: 300;
+    color: #444;
+    line-height: 1.75;
+    margin: 0;
+    text-align: justify;
+}
+
+.final-text-box p strong {
+    font-weight: 700;
+}
+    /* #endregion */
+
+    /* #region --- ANIMATION BLUEPRINTS --- */
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, transform;
+}
+
+.reveal-on-scroll.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-in-on-load {
+    animation: loadSlideUp 1.2s ease-out forwards;
+    visibility: hidden;
+}
+
+@keyframes loadSlideUp {
+    0%   { opacity: 0; transform: translateY(20px); visibility: visible; }
+    100% { opacity: 1; transform: translateY(0);    visibility: visible; }
+}
+
+/* #endregion */
+
+    /* #region --- FOOTER / BACK TO TOP --- */
+
+.site-footer {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5rem;
+    padding: 3rem 1rem 2.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+}
+
+.back-to-top-btn {
+    background: transparent;
+    border: none;
+    color: #444;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+    font-family: 'Source Sans 3', sans-serif;
+}
+
+.back-to-top-btn:hover {
+    color: #000;
+    transform: translateY(-3px);
+}
+
+/* #endregion */
+
+/* #endregion */
+/* -------------------------------------------------------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------------------------------------------------------- */
 /* #region --- about --- */
 
 #about-page  { background-color: #ffffff; }
@@ -564,7 +1542,8 @@ a, button, input {
 .fade-in-delayed  { opacity: 0; animation: fadeInUp 1s ease-out 0.4s forwards; }
 
 /* #endregion */
-
+/* -------------------------------------------------------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------------------------------------------------------- */
 /* #region --- experience --- */
 
 #experience-page { background-color: #ffffff; }
@@ -881,7 +1860,8 @@ a, button, input {
 }
 
 /* #endregion */
-
+/* -------------------------------------------------------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------------------------------------------------------- */
 /* #region --- connect --- */
 
 #connect-page { background-color: #ffffff; }
@@ -1014,7 +1994,8 @@ a, button, input {
 }
 
 /* #endregion */
-
+/* -------------------------------------------------------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------------------------------------------------------- */
 /* #region --- ANIMATION BLUEPRINTS --- */
 
 .reveal-on-scroll {

@@ -106,3 +106,91 @@ function updateIconSize() {
 // Run on page load and on resize
 window.addEventListener('load', updateIconSize);
 window.addEventListener('resize', updateIconSize);
+
+
+
+
+
+
+/* 
+   projects.js — L.Peters MechE Portfolio
+   Projects page: reveal on scroll + video hover/tap logic
+*/
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =========================================================
+    // 1. REVEAL ON SCROLL
+    // =========================================================
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+    });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+        revealObserver.observe(el);
+    });
+
+
+    // =========================================================
+    // 2. BACK TO TOP
+    // =========================================================
+    const backToTopBtn = document.getElementById('backToTop');
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+
+
+
+
+
+
+
+// ===============================================================================================
+// Projects Page, Video Hover
+// ===============================================================================================
+
+
+    // =========================================================
+    // 3. VIDEO HOVER (desktop) + TAP TOGGLE (touch/mobile)
+    //    On desktop, CSS :hover handles the fade via .project-media:hover .project-video
+    //    On touch devices, a tap toggles the .playing class and plays/pauses the video.
+    // =========================================================
+    const isTouchDevice = () => window.matchMedia('(hover: none)').matches;
+
+    document.querySelectorAll('.project-media').forEach(media => {
+        const video = media.querySelector('.project-video');
+        if (!video) return;
+
+        // Desktop: ensure video is playing when hovered (browser may have paused it)
+        media.addEventListener('mouseenter', () => {
+            if (!isTouchDevice()) {
+                video.play().catch(() => {}); // catch autoplay policy errors silently
+            }
+        });
+
+        // Touch: tap to toggle
+        media.addEventListener('click', () => {
+            if (!isTouchDevice()) return;
+
+            const isPlaying = media.classList.toggle('playing');
+            if (isPlaying) {
+                video.play().catch(() => {});
+            } else {
+                video.pause();
+            }
+        });
+    });
+
+});
